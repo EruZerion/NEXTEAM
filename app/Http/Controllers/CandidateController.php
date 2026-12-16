@@ -18,7 +18,7 @@ class CandidateController extends Controller
             $q->where('name', 'like', "%$s%");
         }
 
-return view('candidates.index', ['candidates' => $q->orderBy('name')->paginate(15)]);
+        return view('candidates.index', ['candidates' => $q->orderBy('name')->paginate(15)]);
     }
 
     public function create()

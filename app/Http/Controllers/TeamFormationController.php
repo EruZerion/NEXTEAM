@@ -39,6 +39,6 @@ class TeamFormationController extends Controller
             }
         });
 
-        return back()->with('ok','Komposisi tim disimpan (keputusan manual pengguna).');
+        return back()->with('ok', 'Komposisi tim disimpan (keputusan manual pengguna).');
     }
 }
