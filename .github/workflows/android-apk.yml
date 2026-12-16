@@ -6,7 +6,7 @@ on:
     paths:
       - 'android/**'
       - '.github/workflows/android-apk.yml'
-    tags: ['v*']
+  tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build-apk:
-    name: Build APK (debug)
+    name: Build APK (release)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -41,19 +41,66 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+      # Memakai keystore stabil bila secrets tersedia; jika belum, membuat
+      # keystore sementara dan mengunggahnya sebagai artifact.
+      - name: Prepare signing key
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > nexteam-release.p12
+            echo "ANDROID_KEYSTORE_PASSWORD=$KS_PASS" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
+            echo "SIGNING_SOURCE=stabil (GitHub Secrets)" >> "$GITHUB_ENV"
+          else
+            keytool -genkeypair -v \
+              -keystore nexteam-release.p12 -storetype PKCS12 \
+              -alias nexteam -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass nexteam_dev_2026 -keypass nexteam_dev_2026 \
+              -dname "CN=NEXTEAM, OU=Sistem Informasi, O=UBSI, L=Bekasi, ST=Jawa Barat, C=ID"
+            echo "ANDROID_KEYSTORE_PASSWORD=nexteam_dev_2026" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_ALIAS=nexteam" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_PASSWORD=nexteam_dev_2026" >> "$GITHUB_ENV"
+            echo "EPHEMERAL_KEY=1" >> "$GITHUB_ENV"
+            echo "SIGNING_SOURCE=sementara (dibuat otomatis, lihat artifact)" >> "$GITHUB_ENV"
+          fi
+          echo "ANDROID_KEYSTORE_PATH=$PWD/nexteam-release.p12" >> "$GITHUB_ENV"
+          echo "Sumber tanda tangan: lihat variabel SIGNING_SOURCE di atas"
 
-      - name: Upload APK artifact
+      - name: Build release APK
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Rename & verify APK
+        run: |
+          VERSION=$(grep -oE 'versionName = "[^"]+"' app/build.gradle.kts | head -1 | cut -d'"' -f2)
+          APK=$(find app/build/outputs/apk/release -name "*.apk" | head -1)
+          cp "$APK" "NEXTEAM-v${VERSION}.apk"
+          ls -la "NEXTEAM-v${VERSION}.apk"
+          echo "== verifikasi tanda tangan =="
+          "$ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner" verify --print-certs "NEXTEAM-v${VERSION}.apk" | head -6
+
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: nexteam-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          name: NEXTEAM-release-apk
+          path: android/NEXTEAM-v*.apk
           if-no-files-found: error
+
+      - name: Upload signing key (jika dibuat otomatis)
+        if: env.EPHEMERAL_KEY == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexteam-signing-key
+          path: android/nexteam-release.p12
+          retention-days: 30
 
       - name: Attach APK to Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: android/app/build/outputs/apk/debug/*.apk
+          files: android/NEXTEAM-v*.apk
           generate_release_notes: true

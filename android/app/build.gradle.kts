@@ -9,12 +9,12 @@ android {
 
     defaultConfig {
         applicationId = "com.nexteam.app"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
 
-        // Alamat aplikasi NEXTEAM yang dibuka di WebView.
+        // Alamat aplikasi NEXTEAM yang dibuka di WebView (bisa diubah dari aplikasi).
         // Ubah lewat gradle.properties atau -PNEXTEAM_APP_URL=...
         val appUrl = (project.findProperty("NEXTEAM_APP_URL") as String?) ?: "http://10.0.2.2:8000"
         buildConfigField("String", "APP_URL", "\"$appUrl\"")
@@ -22,6 +22,32 @@ android {
 
     buildFeatures {
         buildConfig = true
+    }
+
+    signingConfigs {
+        val keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            val keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+            if (keystorePath != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
     }
 
     compileOptions {

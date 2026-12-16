@@ -71,6 +71,23 @@ Alamat aplikasi yang dibuka WebView diatur lewat `gradle.properties`:
 NEXTEAM_APP_URL=https://alamat-nexteam-kamu
 ```
 
+### Mengubah alamat server dari HP
+
+APK punya layar error + tombol **"Ubah alamat server"** (disimpan di SharedPreferences),
+jadi bila server tidak terjangkau kamu tidak perlu build ulang:
+- HP & laptop satu WiFi: `http://IP-LAPTOP:8000` (jalankan `php artisan serve --host=0.0.0.0`)
+- Online: `https://domain-nexteam-kamu`
+
+Ada batas waktu 20 detik, setelah itu tampil pesan error, bukan loading abadi.
+
+### Tanda tangan (signing)
+
+Workflow memakai keystore dari GitHub Secrets bila tersedia:
+`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+Jika belum diisi, workflow membuat keystore sementara otomatis dan mengunggahnya sebagai
+artifact `nexteam-signing-key` (simpan file itu sebagai secret agar update APK di masa depan
+memakai tanda tangan yang sama).
+
 ## Keamanan & izin
 
 - Hanya izin `INTERNET` (tidak ada kamera/lokasi/kontak).
