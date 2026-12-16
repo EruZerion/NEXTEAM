@@ -6,7 +6,7 @@
 
 *Find the Right Skills. Build the Right Team.*
 
-[![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](composer.json)
+[![PHP](https://img.shields.io/badge/PHP-8.4%2B-777BB4?logo=php&logoColor=white)](composer.json)
 [![Laravel](https://img.shields.io/badge/Laravel-11.x-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
 [![Livewire](https://img.shields.io/badge/Livewire-3.x-4B275F?logo=livewire&logoColor=white)](https://livewire.laravel.com)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -104,7 +104,7 @@ dilaporkan lengkap dengan nomor baris serta alasannya.
 
 ### Prasyarat
 
-- PHP **8.2+** dengan ekstensi `pdo_sqlite` (atau `pdo_mysql`), `mbstring`, `openssl`, `fileinfo`, `zip`
+- PHP **8.4+** dengan ekstensi `pdo_sqlite` (atau `pdo_mysql`), `mbstring`, `openssl`, `fileinfo`, `zip`
 - [Composer](https://getcomposer.org) 2.x
 - Node.js 18+ & npm (untuk aset Vite)
 
