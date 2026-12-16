@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\Candidate;
 use App\Models\Assessment;
+use App\Models\Candidate;
 use App\Models\Criteria;
 use App\Models\Project;
 use App\Models\User;
@@ -26,7 +26,7 @@ class RbacTest extends TestCase
     {
         parent::setUp();
         Artisan::call('migrate', ['--force' => true]);
-        (new CriteriaSeeder())->run();
+        (new CriteriaSeeder)->run();
     }
 
     private function user(string $role): User
@@ -45,6 +45,7 @@ class RbacTest extends TestCase
         foreach (Criteria::orderBy('sort_order')->get() as $c) {
             $weights[$c->id] = $c->default_weight; // total 1.00 dari seeder
         }
+
         return $weights;
     }
 

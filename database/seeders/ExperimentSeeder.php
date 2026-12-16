@@ -1,11 +1,12 @@
 <?php
+
 namespace Database\Seeders;
 
-use App\Models\Project;
 use App\Models\Criteria;
-use Illuminate\DatabaseSeeder;
+use App\Models\Project;
 
-class ExperimentSeeder extends Seeder {
+class ExperimentSeeder extends Seeder
+{
     public function run(): void
     {
         // 1. Baseline experiment (original manuscript data)

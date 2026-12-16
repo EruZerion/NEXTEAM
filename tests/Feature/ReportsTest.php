@@ -6,7 +6,6 @@ use App\Models\Assessment;
 use App\Models\Candidate;
 use App\Models\Criteria;
 use App\Models\Project;
-use App\Models\TeamFormation;
 use App\Models\User;
 use App\Services\Reports\SpreadsheetService;
 use Database\Seeders\CriteriaSeeder;
@@ -39,7 +38,7 @@ class ReportsTest extends TestCase
 
     private function projectWithData(User $admin): Project
     {
-        (new CriteriaSeeder())->run();
+        (new CriteriaSeeder)->run();
         $project = Project::create(['name' => 'Proyek Laporan', 'status' => 'active', 'created_by' => $admin->id]);
         $criteria = Criteria::orderBy('sort_order')->get();
         $cand = Candidate::create(['name' => 'Kandidat Laporan', 'identifier' => 'L-001', 'is_active' => true]);

@@ -67,7 +67,7 @@ class SpreadsheetService
 
     private function readXlsx(string $path): array
     {
-        $zip = new \ZipArchive();
+        $zip = new \ZipArchive;
         if ($zip->open($path) !== true) {
             throw new \RuntimeException('Berkas XLSX tidak dapat dibuka.');
         }
@@ -75,7 +75,7 @@ class SpreadsheetService
         $shared = [];
         $sharedXml = $zip->getFromName('xl/sharedStrings.xml');
         if ($sharedXml !== false) {
-            $dom = new \DOMDocument();
+            $dom = new \DOMDocument;
             if (@$dom->loadXML($sharedXml)) {
                 $xp = new \DOMXPath($dom);
                 $xp->registerNamespace('m', 'http://schemas.openxmlformats.org/spreadsheetml/2006/main');
@@ -106,7 +106,7 @@ class SpreadsheetService
             throw new \RuntimeException('Worksheet XLSX tidak ditemukan.');
         }
 
-        $dom = new \DOMDocument();
+        $dom = new \DOMDocument;
         if (! @$dom->loadXML($sheetXml)) {
             throw new \RuntimeException('Isi XLSX tidak valid.');
         }
@@ -220,7 +220,7 @@ class SpreadsheetService
             throw new \RuntimeException('Tidak dapat membuat berkas sementara.');
         }
 
-        $zip = new \ZipArchive();
+        $zip = new \ZipArchive;
         if ($zip->open($tmp, \ZipArchive::OVERWRITE) !== true) {
             throw new \RuntimeException('Tidak dapat membuat arsip XLSX.');
         }

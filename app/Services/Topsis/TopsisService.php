@@ -24,8 +24,8 @@ class TopsisService
     ];
 
     /**
-     * @param array<int,array{id:mixed,name:string,scores:array<int,float|int>}> $alternatives
-     * @param array<int,array{code?:string,weight:float,type:string}> $criteria benefit|cost
+     * @param  array<int,array{id:mixed,name:string,scores:array<int,float|int>}>  $alternatives
+     * @param  array<int,array{code?:string,weight:float,type:string}>  $criteria  benefit|cost
      * @return array{valid:bool,errors:array,steps:array,results:array,ranking:array}
      */
     public function calculate(array $alternatives, array $criteria): array
@@ -37,20 +37,22 @@ class TopsisService
 
         $m = count($alternatives);
         $n = count($criteria);
-        $weights = array_map(fn($c) => (float)$c['weight'], $criteria);
-        $types = array_map(fn($c) => strtolower($c['type'] ?? 'benefit'), $criteria);
+        $weights = array_map(fn ($c) => (float) $c['weight'], $criteria);
+        $types = array_map(fn ($c) => strtolower($c['type'] ?? 'benefit'), $criteria);
 
         // Matriks keputusan X
         $X = [];
         foreach ($alternatives as $ai => $alt) {
-            $X[$ai] = array_map(fn($v) => (float)$v, array_values($alt['scores']));
+            $X[$ai] = array_map(fn ($v) => (float) $v, array_values($alt['scores']));
         }
 
         // (1) Normalisasi vektor
         $den = array_fill(0, $n, 0.0);
         for ($j = 0; $j < $n; $j++) {
             $sumSq = 0.0;
-            for ($i = 0; $i < $m; $i++) { $sumSq += $X[$i][$j] * $X[$i][$j]; }
+            for ($i = 0; $i < $m; $i++) {
+                $sumSq += $X[$i][$j] * $X[$i][$j];
+            }
             $den[$j] = sqrt($sumSq);
         }
         $R = [];
@@ -63,7 +65,9 @@ class TopsisService
         // (2) Terbobot
         $Y = [];
         for ($i = 0; $i < $m; $i++) {
-            for ($j = 0; $j < $n; $j++) { $Y[$i][$j] = $weights[$j] * $R[$i][$j]; }
+            for ($j = 0; $j < $n; $j++) {
+                $Y[$i][$j] = $weights[$j] * $R[$i][$j];
+            }
         }
 
         // (4 dalam urutan solusi ideal) A+ / A-
@@ -72,16 +76,19 @@ class TopsisService
         for ($j = 0; $j < $n; $j++) {
             $col = array_column($Y, $j);
             if ($types[$j] === 'cost') {
-                $Apos[$j] = min($col); $Aneg[$j] = max($col);
+                $Apos[$j] = min($col);
+                $Aneg[$j] = max($col);
             } else { // benefit
-                $Apos[$j] = max($col); $Aneg[$j] = min($col);
+                $Apos[$j] = max($col);
+                $Aneg[$j] = min($col);
             }
         }
 
         // (3),(4) Jarak & (5) Preferensi
         $results = [];
         for ($i = 0; $i < $m; $i++) {
-            $sumPos = 0.0; $sumNeg = 0.0;
+            $sumPos = 0.0;
+            $sumNeg = 0.0;
             for ($j = 0; $j < $n; $j++) {
                 $sumPos += ($Y[$i][$j] - $Apos[$j]) ** 2;
                 $sumNeg += ($Y[$i][$j] - $Aneg[$j]) ** 2;
@@ -92,7 +99,7 @@ class TopsisService
             $ci = ($denom != 0.0) ? ($dMinus / $denom) : 0.0; // defensive
             $results[$i] = [
                 'alternative_id' => $alternatives[$i]['id'] ?? $i,
-                'name' => $alternatives[$i]['name'] ?? ('Alternatif '.($i+1)),
+                'name' => $alternatives[$i]['name'] ?? ('Alternatif '.($i + 1)),
                 'd_plus' => $dPlus,
                 'd_minus' => $dMinus,
                 'ci' => $ci,
@@ -103,13 +110,22 @@ class TopsisService
         // Ranking C_i menurun (stable sort by ci desc)
         $ranking = $results;
         usort($ranking, function ($a, $b) {
-            if ($b['ci'] === $a['ci']) return 0;
-            return ($b['ci'] <=> $a['ci']);
+            if ($b['ci'] === $a['ci']) {
+                return 0;
+            }
+
+            return $b['ci'] <=> $a['ci'];
         });
         $rankMap = [];
-        foreach ($ranking as $pos => $row) { $rankMap[$row['alternative_id']] = $pos + 1; }
-        foreach ($results as $i => $row) { $results[$i]['rank'] = $rankMap[$row['alternative_id']] ?? 0; }
-        foreach ($ranking as $pos => $row) { $ranking[$pos]['rank'] = $pos + 1; }
+        foreach ($ranking as $pos => $row) {
+            $rankMap[$row['alternative_id']] = $pos + 1;
+        }
+        foreach ($results as $i => $row) {
+            $results[$i]['rank'] = $rankMap[$row['alternative_id']] ?? 0;
+        }
+        foreach ($ranking as $pos => $row) {
+            $ranking[$pos]['rank'] = $pos + 1;
+        }
 
         return [
             'valid' => true,
@@ -134,40 +150,65 @@ class TopsisService
     public function roundForDisplay(array $result, int $decimals = 4): array
     {
         $fmt = function ($v) use ($decimals) {
-            if (is_array($v)) return array_map(fn($x) => is_array($x) ? $x : round((float)$x, $decimals), $v);
-            return round((float)$v, $decimals);
+            if (is_array($v)) {
+                return array_map(fn ($x) => is_array($x) ? $x : round((float) $x, $decimals), $v);
+            }
+
+            return round((float) $v, $decimals);
         };
         foreach (($result['results'] ?? []) as $i => $r) {
-            foreach (['d_plus','d_minus','ci'] as $k) $result['results'][$i][$k] = round((float)$r[$k], $decimals);
+            foreach (['d_plus', 'd_minus', 'ci'] as $k) {
+                $result['results'][$i][$k] = round((float) $r[$k], $decimals);
+            }
         }
         foreach (($result['ranking'] ?? []) as $i => $r) {
-            foreach (['d_plus','d_minus','ci'] as $k) $result['ranking'][$i][$k] = round((float)$r[$k], $decimals);
+            foreach (['d_plus', 'd_minus', 'ci'] as $k) {
+                $result['ranking'][$i][$k] = round((float) $r[$k], $decimals);
+            }
         }
+
         return $result;
     }
 
     private function validate(array $alternatives, array $criteria): array
     {
         $errors = [];
-        if (count($criteria) < 1) $errors[] = 'Kriteria tidak boleh kosong.';
-        if (count($alternatives) < 1) $errors[] = 'Alternatif/kandidat tidak boleh kosong.';
+        if (count($criteria) < 1) {
+            $errors[] = 'Kriteria tidak boleh kosong.';
+        }
+        if (count($alternatives) < 1) {
+            $errors[] = 'Alternatif/kandidat tidak boleh kosong.';
+        }
         $n = count($criteria);
         $sumW = 0.0;
         foreach ($criteria as $j => $c) {
-            $w = (float)($c['weight'] ?? -1);
+            $w = (float) ($c['weight'] ?? -1);
             $sumW += $w;
-            if ($w < 0) $errors[] = "Bobot kriteria ke-".($j+1)." tidak valid.";
+            if ($w < 0) {
+                $errors[] = 'Bobot kriteria ke-'.($j + 1).' tidak valid.';
+            }
             $t = strtolower($c['type'] ?? 'benefit');
-            if (!in_array($t, ['benefit','cost'], true)) $errors[] = "Tipe kriteria ke-".($j+1)." harus benefit/cost.";
-        }
-        if ($n > 0 && abs($sumW - 1.0) > 0.0001) $errors[] = 'Total bobot harus = 1,00 (saat ini '.round($sumW,6).').';
-        foreach ($alternatives as $i => $alt) {
-            $scores = array_values($alt['scores'] ?? []);
-            if (count($scores) !== $n) { $errors[] = 'Jumlah skor alternatif "'.($alt['name'] ?? $i).'" tidak sesuai jumlah kriteria.'; continue; }
-            foreach ($scores as $j => $s) {
-                if (!is_numeric($s)) $errors[] = 'Skor non-numerik pada "'.($alt['name'] ?? $i).'" kriteria '.($j+1).'.';
+            if (! in_array($t, ['benefit', 'cost'], true)) {
+                $errors[] = 'Tipe kriteria ke-'.($j + 1).' harus benefit/cost.';
             }
         }
+        if ($n > 0 && abs($sumW - 1.0) > 0.0001) {
+            $errors[] = 'Total bobot harus = 1,00 (saat ini '.round($sumW, 6).').';
+        }
+        foreach ($alternatives as $i => $alt) {
+            $scores = array_values($alt['scores'] ?? []);
+            if (count($scores) !== $n) {
+                $errors[] = 'Jumlah skor alternatif "'.($alt['name'] ?? $i).'" tidak sesuai jumlah kriteria.';
+
+                continue;
+            }
+            foreach ($scores as $j => $s) {
+                if (! is_numeric($s)) {
+                    $errors[] = 'Skor non-numerik pada "'.($alt['name'] ?? $i).'" kriteria '.($j + 1).'.';
+                }
+            }
+        }
+
         return $errors;
     }
 }

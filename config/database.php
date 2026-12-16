@@ -62,8 +62,7 @@ return [
                 // falling back to the legacy constant on older runtimes.
                 defined('Pdo\\Mysql::ATTR_SSL_CA')
                     ? constant('Pdo\\Mysql::ATTR_SSL_CA')
-                    : (defined('PDO::MYSQL_ATTR_SSL_CA') ? constant('PDO::MYSQL_ATTR_SSL_CA') : null)
-                    => env('MYSQL_ATTR_SSL_CA'),
+                    : (defined('PDO::MYSQL_ATTR_SSL_CA') ? constant('PDO::MYSQL_ATTR_SSL_CA') : null) => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
         ],
 
@@ -85,8 +84,7 @@ return [
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 defined('Pdo\\Mysql::ATTR_SSL_CA')
                     ? constant('Pdo\\Mysql::ATTR_SSL_CA')
-                    : (defined('PDO::MYSQL_ATTR_SSL_CA') ? constant('PDO::MYSQL_ATTR_SSL_CA') : null)
-                    => env('MYSQL_ATTR_SSL_CA'),
+                    : (defined('PDO::MYSQL_ATTR_SSL_CA') ? constant('PDO::MYSQL_ATTR_SSL_CA') : null) => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
         ],
 

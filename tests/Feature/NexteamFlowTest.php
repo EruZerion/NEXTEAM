@@ -8,8 +8,8 @@ use App\Models\Project;
 use App\Models\TeamFormation;
 use App\Models\TopsisRun;
 use App\Models\User;
-use Illuminate\Foundation\Testing\TestCase;
 use Database\Seeders\CriteriaSeeder;
+use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
 
@@ -97,7 +97,7 @@ class NexteamFlowTest extends TestCase
     public function test_weight_validation_rejects_bad_total(): void
     {
         $this->actingAs($this->admin());
-        (new CriteriaSeeder())->run();
+        (new CriteriaSeeder)->run();
 
         $criteria = Criteria::orderBy('sort_order')->get();
         $weights = [];
@@ -113,7 +113,7 @@ class NexteamFlowTest extends TestCase
     {
         $admin = $this->admin();
         $this->actingAs($admin);
-        (new CriteriaSeeder())->run();
+        (new CriteriaSeeder)->run();
 
         $project = Project::create([
             'name' => 'Proyek Simulasi Uji',

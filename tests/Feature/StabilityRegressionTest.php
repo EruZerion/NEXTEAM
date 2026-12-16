@@ -48,7 +48,7 @@ class StabilityRegressionTest extends TestCase
     {
         $admin = $this->admin();
         $this->actingAs($admin);
-        (new CriteriaSeeder())->run();
+        (new CriteriaSeeder)->run();
         $project = $this->project($admin);
         $criteria = Criteria::orderBy('sort_order')->get();
 
@@ -95,7 +95,7 @@ class StabilityRegressionTest extends TestCase
     {
         $admin = $this->admin();
         $this->actingAs($admin);
-        (new CriteriaSeeder())->run();
+        (new CriteriaSeeder)->run();
         $project = $this->project($admin);
         $criteria = Criteria::orderBy('sort_order')->get();
         $cand = Candidate::create(['name' => 'Kandidat Yatim', 'is_active' => true]);
@@ -156,7 +156,7 @@ class StabilityRegressionTest extends TestCase
     {
         $admin = $this->admin();
         $this->actingAs($admin);
-        (new CriteriaSeeder())->run();
+        (new CriteriaSeeder)->run();
         $project = $this->project($admin, 'Baseline Duplikasi');
         $cand = Candidate::create(['name' => 'Kandidat Asli', 'identifier' => 'ORI', 'is_active' => true]);
         $crit = Criteria::orderBy('sort_order')->first();
@@ -177,7 +177,7 @@ class StabilityRegressionTest extends TestCase
     {
         $admin = $this->admin();
         $this->actingAs($admin);
-        (new CriteriaSeeder())->run();
+        (new CriteriaSeeder)->run();
         $project = $this->project($admin);
         $criteria = Criteria::orderBy('sort_order')->first();
 

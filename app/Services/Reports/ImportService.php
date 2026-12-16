@@ -41,6 +41,7 @@ class ImportService
                 $name = trim((string) ($row[$map['name']] ?? ''));
                 if ($name === '') {
                     $skipped++;
+
                     continue;
                 }
 
@@ -51,12 +52,14 @@ class ImportService
 
                 if ($email !== '' && ! filter_var($email, FILTER_VALIDATE_EMAIL)) {
                     $errors[] = ['line' => $line, 'message' => 'Email tidak valid: '.$email];
+
                     continue;
                 }
 
                 if ($identifier !== '') {
                     if (isset($seenIdentifiers[$identifier])) {
                         $errors[] = ['line' => $line, 'message' => 'NIM/kode "'.$identifier.'" dobel di berkas.'];
+
                         continue;
                     }
                     $seenIdentifiers[$identifier] = true;
@@ -127,11 +130,13 @@ class ImportService
 
                 if (! preg_match('/^[1-5]$/', $scoreRaw)) {
                     $errors[] = ['line' => $line, 'message' => 'Nilai harus bilangan bulat 1-5 (ditemukan: "'.$scoreRaw.'").'];
+
                     continue;
                 }
                 $criteria = $criteriaByCode[$code] ?? null;
                 if (! $criteria) {
                     $errors[] = ['line' => $line, 'message' => 'Kode kriteria "'.$code.'" tidak dikenal/nonaktif.'];
+
                     continue;
                 }
 
@@ -148,6 +153,7 @@ class ImportService
                         $matches = Candidate::where('name', $name)->get();
                         if ($matches->count() > 1) {
                             $errors[] = ['line' => $line, 'message' => 'Nama "'.$name.'" ambigu ('.$matches->count().' kandidat). Isi NIM/kode.'];
+
                             continue;
                         }
                         $candidate = $matches->first();
@@ -155,6 +161,7 @@ class ImportService
                 }
                 if (! $candidate) {
                     $errors[] = ['line' => $line, 'message' => 'Kandidat tidak ditemukan.'];
+
                     continue;
                 }
 

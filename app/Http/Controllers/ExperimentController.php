@@ -1,23 +1,29 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Project;
 use App\Services\Topsis\ExperimentService;
 use Illuminate\Http\Request;
 
-class ExperimentController extends Controller {
+class ExperimentController extends Controller
+{
     public ExperimentService $experimentService;
 
-    public function __construct(ExperimentService $experimentService) {
+    public function __construct(ExperimentService $experimentService)
+    {
         $this->experimentService = $experimentService;
     }
 
-    public function index() {
+    public function index()
+    {
         $experiments = $this->experimentService->listExperiments(auth()->id() ?? null);
+
         return view('experiments.index', compact('experiments'));
     }
 
-    public function store(Request $request) {
+    public function store(Request $request)
+    {
         $data = $request->validate([
             'base_project_id' => ['required', 'integer', 'exists:projects,id'],
             'name' => ['required', 'string', 'max:255'],
@@ -33,26 +39,31 @@ class ExperimentController extends Controller {
             ->with('ok', 'Eksperimen baru dibuat.');
     }
 
-    public function show(Project $experiment) {
+    public function show(Project $experiment)
+    {
         $data = $this->experimentService->getExperiment($experiment->id);
-        if (!$data) abort(404, 'Eksperimen tidak ditemukan');
+        if (! $data) {
+            abort(404, 'Eksperimen tidak ditemukan');
+        }
 
         return view('experiments.show', compact('data'));
     }
 
-    public function destroy(Project $experiment) {
+    public function destroy(Project $experiment)
+    {
         $userId = auth()->id();
 
         $result = $this->experimentService->deleteExperiment($experiment->id, $userId);
 
-        if (!$result) {
+        if (! $result) {
             return back()->with('error', 'Tidak dapat menghapus eksperimen.');
         }
 
         return back()->with('ok', 'Eksperimen dihapus.');
     }
 
-    public function duplicate(Request $request, Project $experiment) {
+    public function duplicate(Request $request, Project $experiment)
+    {
         $userId = auth()->id();
 
         $data = $request->validate([
@@ -65,12 +76,13 @@ class ExperimentController extends Controller {
             ->with('ok', 'Eksperimen diduplikasi.');
     }
 
-    public function reset(Request $request, Project $experiment) {
+    public function reset(Request $request, Project $experiment)
+    {
         $userId = auth()->id();
 
         $result = $this->experimentService->resetExperiment($experiment->id, $userId);
 
-        if (!$result) {
+        if (! $result) {
             return back()->with('error', 'Tidak dapat me-reset eksperimen.');
         }
 

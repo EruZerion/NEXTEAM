@@ -15,9 +15,13 @@ use Illuminate\Support\Collection;
 class ReportService
 {
     public const CANDIDATE_HEADERS = ['Nama', 'NIM/Kode', 'Email', 'Aktif', 'Catatan Profil'];
+
     public const ASSESSMENT_HEADERS = ['NIM/Kode', 'Nama Kandidat', 'Kode Kriteria', 'Nama Kriteria', 'Nilai'];
+
     public const TOPSIS_HEADERS = ['Peringkat', 'NIM/Kode', 'Nama Kandidat', 'D+', 'D-', 'Ci'];
+
     public const TEAM_HEADERS = ['Tim', 'Anggota', 'NIM/Kode', 'Peran', 'Catatan'];
+
     public const EXPERIMENT_HEADERS = ['Eksperimen', 'Tipe', 'Kandidat', 'Penilaian', 'Run', 'Peringkat 1', 'Ci Tertinggi'];
 
     public function projects(): Collection
@@ -124,6 +128,7 @@ class ReportService
         foreach ($project->teamFormations()->with('members.candidate', 'members.role')->latest()->get() as $team) {
             if ($team->members->isEmpty()) {
                 $rows[] = [$team->name, '', '', '', $team->notes ?? ''];
+
                 continue;
             }
             foreach ($team->members as $member) {
