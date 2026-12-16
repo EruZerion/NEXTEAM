@@ -1,0 +1,30 @@
+/vendor/
+/node_modules/
+/public/build/
+/public/hot/
+
+# Rahasia & konfigurasi lokal
+.env
+.env.*
+!.env.example
+
+# Database lokal (jangan pernah di-commit)
+/database/*.sqlite
+/database/*.sqlite-journal
+/database/*.sqlite-wal
+/database/*.sqlite-shm
+/database/backups/
+
+# Cache & artefak
+/.phpunit.cache
+.phpunit.result.cache
+/coverage/
+/storage/*.key
+/storage/pail/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+/.idea
+/.vscode
+*.log

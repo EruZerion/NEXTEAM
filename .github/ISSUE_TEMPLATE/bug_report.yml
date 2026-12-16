@@ -1,0 +1,88 @@
+name: Bug report
+description: Laporkan bug agar bisa kami perbaiki
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih sudah meluangkan waktu melaporkan bug! Isi formulir ini selengkap mungkin agar cepat ditelusuri.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Ringkasan bug
+      description: Apa yang terjadi, dan apa yang seharusnya terjadi?
+      placeholder: Saat menyimpan penilaian, halaman menampilkan 500 padahal seharusnya tersimpan.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Langkah reproduksi
+      description: Urutkan langkah persisnya.
+      placeholder: |
+        1. Login sebagai admin
+        2. Buka Proyek → Penilaian
+        3. Isi skor 5 untuk K1
+        4. Klik Simpan
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Hasil yang diharapkan
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Hasil aktual
+      description: Sertakan pesan error atau potongan log (hapus data sensitif).
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Bagian aplikasi
+      options:
+        - Login / akun / RBAC
+        - Kandidat
+        - Proyek & Penilaian
+        - TOPSIS
+        - Penyusunan Tim
+        - Eksperimen
+        - Laporan / impor-ekspor
+        - Tampilan / UI
+        - Lainnya
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Versi / commit
+      placeholder: "main @ a1b2c3d"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Lingkungan
+      description: OS, versi PHP, browser, dan driver database.
+      placeholder: Windows 11 · PHP 8.5.12 · Edge 159 · SQLite
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Konteks tambahan
+      description: Screenshot, log, atau catatan lain.
+    validations:
+      required: false

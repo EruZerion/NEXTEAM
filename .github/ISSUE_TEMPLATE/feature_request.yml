@@ -1,0 +1,56 @@
+name: Feature request
+description: Usulkan ide atau peningkatan
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Ide sederhana tetap berharga. Jelaskan masalah yang ingin diselesaikan, bukan hanya solusinya.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Masalah yang ingin diselesaikan
+      description: Apakah fitur ini terkait dengan kesulitan tertentu?
+      placeholder: Saat menyusun tim, saya kesulitan melihat sisa kuota anggota per peran.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solusi yang diusulkan
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatif yang dipertimbangkan
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Bagian aplikasi
+      options:
+        - Kandidat
+        - Proyek & Penilaian
+        - TOPSIS
+        - Penyusunan Tim
+        - Eksperimen
+        - Laporan / impor-ekspor
+        - Tampilan / UI
+        - Dokumentasi
+        - Lainnya
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Konteks tambahan
+      description: Sketsa, referensi, atau contoh dari aplikasi lain.
+    validations:
+      required: false

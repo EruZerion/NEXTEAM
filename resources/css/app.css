@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   NEXTEAM DESIGN SYSTEM
+   Brand: Deep Navy #102B69 · Royal Blue #155EEF
+   Accent: Sky #28A9F5 · Violet #7657E8
+   ============================================================ */
+
+@layer base {
+  :root {
+    --nt-bg:        #F5F8FF;
+    --nt-surface:   #FFFFFF;
+    --nt-ink:       #172B4D;
+    --nt-ink-soft:  #4A5A75;
+    --nt-ink-muted: #7A889E;
+    --nt-line:      #E6ECF7;
+    --nt-brand:     #155EEF;
+    --nt-navy:      #102B69;
+    --nt-violet:    #7657E8;
+    --nt-sky:       #28A9F5;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    @apply bg-surface-sunken text-ink font-sans antialiased;
+    font-feature-settings: "cv02","cv03","cv04","cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 { @apply text-ink; text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* Tabular numbers for dynamic figures */
+  .nums, .tabular { font-variant-numeric: tabular-nums; }
+
+  ::selection { background: rgba(21,94,239,0.16); color: #102B69; }
+
+  /* Focus ring — accessible */
+  :focus-visible {
+    outline: 2px solid var(--nt-brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: #C9D8FF; border-radius: 8px; border: 2px solid var(--nt-bg);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #9CB8FF; }
+}
+
+@layer components {
+  /* ---------- Surfaces ---------- */
+  .nt-card {
+    @apply bg-surface rounded-2xl border border-brand-100/70 shadow-card;
+    transition: box-shadow .25s cubic-bezier(0.2,0,0,1), transform .25s cubic-bezier(0.2,0,0,1);
+  }
+  .nt-card-hover:hover {
+    @apply shadow-card-hover;
+    transform: translateY(-2px);
+  }
+
+  .nt-card-pad { @apply p-5 sm:p-6; }
+
+  /* Section heading */
+  .nt-h1 { @apply text-2xl sm:text-[28px] font-bold tracking-tight text-ink; }
+  .nt-h2 { @apply text-lg font-semibold tracking-tight text-ink; }
+  .nt-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600;
+  }
+  .nt-muted { @apply text-ink-soft; }
+
+  /* ---------- Buttons ---------- */
+  .nt-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 font-semibold
+           text-sm transition-all duration-200 ease-snap select-none
+           active:scale-[0.96] disabled:opacity-50 disabled:pointer-events-none;
+    min-height: 42px;
+  }
+  .nt-btn-primary {
+    @apply nt-btn text-white bg-brand-gradient shadow-glow hover:brightness-[1.06];
+  }
+  .nt-btn-secondary {
+    @apply nt-btn bg-white text-brand-700 border border-brand-200 hover:bg-brand-50;
+  }
+  .nt-btn-ghost {
+    @apply nt-btn text-ink-soft hover:bg-brand-50 hover:text-brand-700;
+  }
+  .nt-btn-danger {
+    @apply nt-btn bg-rose-600 text-white hover:bg-rose-700;
+  }
+  .nt-btn-sm { min-height: 34px; @apply px-3 text-[13px] rounded-lg; }
+
+  /* ---------- Badges / status ---------- */
+  .nt-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold;
+  }
+  .nt-badge-sim { @apply nt-badge bg-amber-50 text-amber-700 ring-1 ring-amber-200; }
+  .nt-badge-info { @apply nt-badge bg-brand-50 text-brand-700 ring-1 ring-brand-200; }
+  .nt-badge-ok { @apply nt-badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200; }
+  .nt-badge-role { @apply nt-badge bg-grape-500/10 text-grape-600 ring-1 ring-grape-500/20; }
+
+  /* ---------- Stat card ---------- */
+  .nt-stat {
+    @apply nt-card nt-card-hover nt-card-pad relative overflow-hidden;
+  }
+  .nt-stat-label { @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted; }
+  .nt-stat-value { @apply mt-1 text-[32px] font-bold leading-none text-ink nums; }
+  .nt-stat-icon {
+    @apply grid place-items-center h-10 w-10 rounded-xl text-white shadow-glow;
+    background: var(--nt-brand);
+  }
+
+  /* ---------- Inputs ---------- */
+  .nt-input {
+    @apply block w-full rounded-xl border-brand-200 bg-white px-3.5 py-2.5 text-sm text-ink
+           placeholder:text-ink-muted/70 shadow-sm
+           transition-[border-color,box-shadow] duration-200 ease-snap
+           focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 focus:outline-none;
+  }
+  .nt-label { @apply block text-[13px] font-semibold text-ink-soft mb-1.5; }
+
+  /* ---------- Table ---------- */
+  .nt-table { @apply w-full text-sm; border-collapse: separate; border-spacing: 0; }
+  .nt-table thead th {
+    @apply bg-brand-50/60 text-ink-soft text-[11px] font-semibold uppercase tracking-wider
+           px-4 py-3 text-left whitespace-nowrap;
+    border-bottom: 1px solid var(--nt-line);
+  }
+  .nt-table thead th:first-child { border-top-left-radius: 14px; }
+  .nt-table thead th:last-child  { border-top-right-radius: 14px; }
+  .nt-table tbody td { @apply px-4 py-3.5 border-b border-brand-100/60 align-middle; }
+  .nt-table tbody tr { transition: background-color .15s ease; }
+  .nt-table tbody tr:hover { @apply bg-brand-50/40; }
+  .nt-table tbody tr:last-child td { border-bottom: 0; }
+
+  /* ---------- Nav ---------- */
+  .nt-nav-link {
+    @apply relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium
+           text-ink-soft transition-colors duration-150 ease-snap;
+  }
+  .nt-nav-link:hover { @apply bg-brand-50 text-brand-700; }
+  .nt-nav-link-active {
+    @apply bg-brand-50 text-brand-700 font-semibold;
+  }
+  .nt-nav-link-active::before {
+    content: ""; @apply absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-full bg-brand-600;
+  }
+
+  /* ---------- Alerts ---------- */
+  .nt-alert { @apply flex items-start gap-3 rounded-xl px-4 py-3 text-sm border; }
+  .nt-alert-info { @apply nt-alert bg-brand-50 text-brand-800 border-brand-200; }
+  .nt-alert-ok { @apply nt-alert bg-emerald-50 text-emerald-800 border-emerald-200; }
+  .nt-alert-warn { @apply nt-alert bg-amber-50 text-amber-800 border-amber-200; }
+  .nt-alert-err { @apply nt-alert bg-rose-50 text-rose-800 border-rose-200; }
+
+  /* ---------- Empty state ---------- */
+  .nt-empty { @apply flex flex-col items-center justify-center text-center py-14 px-6; }
+  .nt-empty-icon {
+    @apply grid place-items-center h-14 w-14 rounded-2xl bg-brand-50 text-brand-500 mb-4;
+  }
+
+  /* ---------- Skeleton ---------- */
+  .nt-skeleton {
+    @apply animate-pulse rounded-lg bg-brand-100/70;
+  }
+
+  /* ---------- Rank pill ---------- */
+  .nt-rank {
+    @apply grid place-items-center h-8 w-8 rounded-lg text-[13px] font-bold nums;
+  }
+  .nt-rank-1 { @apply text-white shadow-glow; background: linear-gradient(135deg,#F59E0B,#F97316); }
+  .nt-rank-2 { @apply text-white; background: linear-gradient(135deg,#94A3B8,#64748B); }
+  .nt-rank-3 { @apply text-white; background: linear-gradient(135deg,#D97706,#B45309); }
+  .nt-rank-n { @apply bg-brand-50 text-brand-700; }
+}
+
+@layer utilities {
+  .nt-scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .nt-balance { text-wrap: balance; }
+  .nt-glass { background: rgba(255,255,255,0.72); backdrop-filter: blur(12px); }
+}

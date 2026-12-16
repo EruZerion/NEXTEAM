@@ -1,0 +1,19 @@
+#!/usr/bin/env php
+<?php
+
+use Symfony\Component\Console\Input\ArgvInput;
+
+define('LARAVEL_START', microtime(true));
+
+// Register the Composer autoloader...
+require __DIR__.'/vendor/autoload.php';
+
+// PHP 8.5: suppress the framework-config PDO::MYSQL_ATTR_SSL_CA compile-time
+// deprecation for the CLI entry point (see public/index.php for the full note).
+error_reporting(E_ALL & ~E_DEPRECATED);
+
+// Bootstrap Laravel and handle the command...
+$status = (require_once __DIR__.'/bootstrap/app.php')
+    ->handleCommand(new ArgvInput);
+
+exit($status);

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Diskusi & pertanyaan
+    url: https://github.com/USERNAME/NEXTEAM/discussions
+    about: Untuk pertanyaan umum, ide awal, atau diskusi sebelum membuat issue.
+  - name: Panduan pengguna
+    url: https://github.com/USERNAME/NEXTEAM/blob/main/docs/user-guide.md
+    about: Cara memakai aplikasi per menu dan per peran.
+  - name: Kebijakan keamanan
+    url: https://github.com/USERNAME/NEXTEAM/blob/main/SECURITY.md
+    about: Laporkan celah keamanan secara privat, jangan lewat issue publik.
