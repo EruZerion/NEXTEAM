@@ -11,8 +11,8 @@ android {
         applicationId = "com.nexteam.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
 
         // Alamat aplikasi NEXTEAM yang dibuka di WebView (bisa diubah dari aplikasi).
         // Ubah lewat gradle.properties atau -PNEXTEAM_APP_URL=...
