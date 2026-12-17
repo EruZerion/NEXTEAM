@@ -51,6 +51,13 @@
             android:text="Coba lagi" />
 
         <Button
+            android:id="@+id/btnOffline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Pakai mode offline" />
+
+        <Button
             android:id="@+id/btnSettings"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

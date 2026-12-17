@@ -80,6 +80,15 @@ jadi bila server tidak terjangkau kamu tidak perlu build ulang:
 
 Ada batas waktu 20 detik, setelah itu tampil pesan error, bukan loading abadi.
 
+### Mode offline (tanpa server)
+
+APK membawa aplikasi ringan di `android/app/src/main/assets/` (HTML + CSS + JS):
+
+- Data tersimpan **lokal di perangkat** (`localStorage`) - otomatis hilang bila aplikasi di-uninstall.
+- Perhitungan **TOPSIS dilakukan di HP**, tanpa koneksi internet.
+- Ada **ekspor/impor** JSON & CSV (ekspor memakai jembatan Android `AndroidSaver`, karena WebView tidak mendukung unduhan blob).
+- Cara masuk: dari layar error tekan **"Pakai mode offline"**, atau isi `offline` pada dialog alamat server.
+
 ### Tanda tangan (signing)
 
 Workflow memakai keystore dari GitHub Secrets bila tersedia:

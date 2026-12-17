@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEXTEAM · Offline</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>NEXTEAM</h1>
+      <p class="tagline">SPK Pembentukan Tim · Mode Offline</p>
+    </div>
+    <span class="badge" id="storage-badge">Lokal</span>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="kandidat">Kandidat</button>
+    <button class="tab" data-tab="kriteria">Kriteria</button>
+    <button class="tab" data-tab="penilaian">Penilaian</button>
+    <button class="tab" data-tab="hasil">Hasil</button>
+    <button class="tab" data-tab="data">Data</button>
+  </nav>
+
+  <main>
+    <section class="panel active" id="panel-kandidat">
+      <h2>Kandidat</h2>
+      <form id="form-kandidat" class="row-form">
+        <input id="kandidat-nama" placeholder="Nama kandidat" required />
+        <input id="kandidat-nim" placeholder="NIM / kode" />
+        <button type="submit">Tambah</button>
+      </form>
+      <ul class="list" id="list-kandidat"></ul>
+    </section>
+
+    <section class="panel" id="panel-kriteria">
+      <h2>Kriteria &amp; Bobot</h2>
+      <p class="hint">Total bobot harus 1.00. Semua kriteria bersifat benefit (semakin tinggi semakin baik).</p>
+      <p class="weight-total" id="weight-total"></p>
+      <ul class="list" id="list-kriteria"></ul>
+      <button id="tambah-kriteria" class="secondary">+ Kriteria</button>
+    </section>
+
+    <section class="panel" id="panel-penilaian">
+      <h2>Penilaian</h2>
+      <p class="hint">Skor 1–5 untuk setiap kandidat × kriteria.</p>
+      <div class="table-wrap" id="tabel-penilaian"></div>
+    </section>
+
+    <section class="panel" id="panel-hasil">
+      <h2>Hasil TOPSIS</h2>
+      <button id="hitung" class="primary">Hitung Peringkat</button>
+      <p class="warning" id="hasil-warning"></p>
+      <div class="table-wrap" id="tabel-hasil"></div>
+    </section>
+
+    <section class="panel" id="panel-data">
+      <h2>Data Lokal</h2>
+      <p class="hint">
+        Data disimpan di perangkat ini saja. Menghapus aplikasi (uninstall) akan menghapus datanya,
+        jadi unduh cadangan dulu bila perlu.
+      </p>
+      <div class="actions">
+        <button id="export-json">Ekspor JSON</button>
+        <button id="export-csv">Ekspor CSV</button>
+        <label class="file-btn">
+          Impor
+          <input type="file" id="import-file" accept=".json,.csv,application/json,text/csv" hidden />
+        </label>
+        <button id="reset" class="danger">Reset Data</button>
+      </div>
+      <p id="import-status" class="hint"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Disimpan lokal di perangkat · tanpa server</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
